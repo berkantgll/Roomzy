@@ -1,8 +1,37 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
-}
-
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+@{ Layout = "_RoomzyLayout"; ViewData["Style"] = "home"; ViewData["Title"] = "Senin odan, senin mevsimin."; }
+<main>
+<div class="scene" aria-hidden="true"><div class="alps"></div><div class="sea"></div><canvas id="weather"></canvas></div>
+<section class="container intro">
+<div class="winter"><b>KIŞ SEÇKİSİ　/　ALPLER</b><h1>Zirvede<br><em>bir mola.</em></h1><p>Dağ evlerinden spa otellerine, kış rotanı seç.</p></div>
+<div class="summer"><b>YAZ SEÇKİSİ　/　MALDİVLER</b><h1>Denize<br><em>sıfır.</em></h1><p>Kumsaldan su üstü villalara, yaz rotanı seç.</p></div>
+</section>
+<div class="container">
+<form id="ara" action="/Stay/Results" method="get" autocomplete="off">
+<div class="field location">
+<svg viewBox="0 0 24 24"><path d="M12 22Q-5 3 12 2Q29 3 12 22ZM9 10a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/></svg>
+<label>Nereye?<input id="destination" name="destination" placeholder="Şehir veya bölge" required aria-controls="choices"></label>
+<input type="hidden" id="loc" name="LocationId"><div id="choices" aria-live="polite" hidden></div>
 </div>
+<label class="field"><svg viewBox="0 0 24 24"><path d="M2 5H22V21H2ZM2 10H22M7 2V7M17 2V7"/></svg><span>Giriş tarihi<input type="date" id="checkin" name="CheckinDate" required></span></label>
+<label class="field"><svg viewBox="0 0 24 24"><path d="M2 5H22V21H2ZM2 10H22M7 2V7M17 2V7"/></svg><span>Çıkış tarihi<input type="date" id="checkout" name="CheckoutDate" required></span></label>
+<div class="field party">
+<svg viewBox="0 0 24 24"><path d="M8 3a4 4 0 1 0 .1 0M1 21Q1 14 8 14T15 21M16 4Q23 8 16 11M18 15Q23 15 23 21"/></svg>
+<details id="guests"><summary>Misafirler · <span id="unit">TRY</span><strong id="total">2 yetişkin, 1 oda</strong></summary>
+<div class="panel">
+<div class="counter" data-min="1" data-max="10">Yetişkin<button type="button" data-action="minus" aria-label="Yetişkin azalt">−</button><input name="adults" value="2" readonly aria-label="Yetişkin sayısı"><button type="button" data-action="plus" aria-label="Yetişkin artır">+</button></div>
+<div class="counter" data-min="0" data-max="6">Çocuk<button type="button" data-action="minus" aria-label="Çocuk azalt">−</button><input id="kids" value="0" readonly aria-label="Çocuk sayısı"><button type="button" data-action="plus" aria-label="Çocuk artır">+</button></div>
+<div class="counter" data-min="1" data-max="5">Oda<button type="button" data-action="minus" aria-label="Oda azalt">−</button><input name="rooms" value="1" readonly aria-label="Oda sayısı"><button type="button" data-action="plus" aria-label="Oda artır">+</button></div>
+<div id="ages"></div><label>Para birimi <select id="currency" name="CurrencyCode"><option>TRY</option><option>EUR</option><option>USD</option><option>GBP</option></select></label>
+<button type="button" id="done" class="btn">Tamam</button>
+</div></details></div>
+<button class="btn go" type="submit">Otel ara　→</button>
+</form>
+<p id="notice" role="status"></p>
+<section id="destinations">
+<h2><span class="winter">Kış</span><span class="summer">Yaz</span> kaçamakları</h2>
+<div class="places">
+<a class="destination-card winter" href="#ara"><h3>Zermatt</h3></a>
+<a class="destination-card summer" href="#ara"><h3>Maldivler</h3></a>
+<a class="destination-card bodrum" href="#ara"><h3>Bodrum</h3></a>
+<a class="destination-card kapadokya" href="#ara"><h3>Kapadokya</h3></a>
+</div></section></div></main>

@@ -1,0 +1,22 @@
+@{ Layout = null; var screenName = ViewData["Style"] as string ?? "home"; }
+<!doctype html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roomzy · @ViewData["Title"]</title>
+<link rel="stylesheet" href="~/roomzy/theme.css" asp-append-version="true">
+<script src="~/roomzy/season.js" asp-append-version="true"></script>
+</head>
+<body data-page="@(screenName)">
+<header><nav class="container top">
+<a href="/" class="logo" aria-label="Roomzy ana sayfa">r<svg viewBox="0 0 52 26" aria-hidden="true"><path d="M26 13C16 -2 3 1 3 13S16 28 26 13S49 1 49 13S36 28 26 13" fill="none" stroke="currentColor" stroke-width="6"/></svg>mzy</a>
+<div class="links"><a href="/">Keşfet</a><a href="/#ara">Otel ara</a><a href="/#destinations">Popüler rotalar</a></div>
+<div class="actions">
+<select id="season" aria-label="Mevsim"><option value="auto">Otomatik</option><option value="winter">❄ Kış</option><option value="summer">☀ Yaz</option></select>
+<button id="motion" type="button" aria-label="Animasyonu durdur">Ⅱ</button>
+<button aria-label="Favorilerim" id="saved" type="button"><span>♡</span> Favorilerim</button></div>
+</nav></header>
+@RenderBody()
+<dialog id="favorites"><button class="btn-close float-end" aria-label="Kapat">×</button><h2>Favorilerim</h2><div id="savedList"></div></dialog>
+<footer class="container"><b>Roomzy · Senin odan, senin mevsimin.</b><small>© @DateTime.Now.Year Berkant Gülel</small></footer>
+<script src="~/roomzy/search.js" asp-append-version="true"></script>
+</body></html>

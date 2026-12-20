@@ -1,0 +1,29 @@
+@{ Layout = "_RoomzyLayout"; ViewData["Style"] = "list"; ViewData["Title"] = "Otel sonuçları"; }
+<main><section class="search-summary"><div class="container"><a href="/#ara">← Aramayı değiştir</a><h1 class="page-title" id="city"></h1><p id="people"></p></div></section>
+<section class="results-section"><div class="container">                <div class="results-toolbar">
+                    <div class="results-count">
+                        <h2 id="count">Oteller aranıyor…</h2><span id="dates"></span></div><div class="toolbar-actions">
+                        
+                        <button class="btn btn-filter d-lg-none" type="button" id="toggleFilters" aria-expanded="false"
+                                data-bs-target="#filtersPanel" aria-controls="filtersPanel">
+                            ☷ Filtrele
+                        </button>
+
+                        <div class="sort-box">
+                            <label for="sortBy"><i class="bi bi-arrow-down-up"></i> Sırala</label>
+                            <select id="sortBy" name="sortBy" class="form-select sort-select">
+                                <option value="popularity">Önerilen</option><option value="price">En düşük fiyat</option><option value="bayesian_review_score">En yüksek puan</option><option value="class_descending">Yıldız sayısı</option></select></div>
+<div class="view-switch d-none d-md-inline-flex"><button type="button" id="grid" aria-label="Izgara görünümünü değiştir">▦</button></div>
+</div></div>
+<div class="row g-4"><aside class="col-lg-3">
+<div class="offcanvas-lg offcanvas-start filters-offcanvas" id="filtersPanel" tabindex="-1">
+<form class="filters-card p-3" id="filters"><button type="button" class="btn-close d-lg-none float-end" data-bs-dismiss="offcanvas" data-bs-target="#filtersPanel" aria-label="Kapat"></button>
+<h2 class="h5">Filtreler</h2><p class="small">Bu sayfadaki oteller için</p>
+<label>Otel adı<input class="form-control" id="needle" type="search"></label>
+<label>En yüksek brüt fiyat<input type="number" class="form-control" id="cap" min="0"></label>
+<label>En az yıldız<select class="form-select" id="stars"><option value="0">Tümü</option><option>3</option><option>4</option><option>5</option></select></label>
+<label>En düşük puan<select class="form-select" id="minScore"><option value="0">Tümü</option><option>7</option><option>8</option><option>9</option></select></label>
+<label><input type="checkbox" id="only"> Sadece favoriler</label><button type="reset" class="btn btn-light">Temizle</button>
+</form></div></aside><div class="col-lg-9">
+<div id="status" role="status"></div><div id="hotels" class="hotel-list"></div><nav id="pages" class="pagination-wrap my-4 d-flex gap-2 align-items-center" aria-label="Sayfalar"></nav>
+</div></div></div></section></main>
