@@ -170,3 +170,28 @@ dialog::backdrop{background:#010919c9;backdrop-filter:blur(7px)}
 @media(max-width:385px){.logo{font-size:25px}#ara{display:flex;flex-direction:column;align-items:stretch}.actions select{max-width:92px}.field input{width:100%}}
 .paused *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Roomzy · Mevsim seçimi */
+.seasons{position:relative}
+.seasons svg{width:20px;height:20px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.season-pill,#season-panel button{display:flex;align-items:center;gap:10px}
+.season-pill{background:#061927ac;border:1px solid #c5edff66;border-radius:32px;padding:0 16px;height:47px;transition:background .2s,border-color .2s;backdrop-filter:blur(15px)}
+.season-pill svg:last-child{width:16px;transition:transform .25s}
+.season-pill[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.season-pill:hover,.season-pill[aria-expanded=true]{background:var(--panel);border-color:var(--accent)}
+#season-panel{position:absolute;right:0;top:calc(100% + 13px);width:min(288px,92vw);padding:12px;border-radius:23px;border:1px solid #b2e9ff42;background:linear-gradient(145deg,#ffffff0d,transparent),color-mix(in srgb,var(--bg) 91%,transparent);backdrop-filter:blur(24px);box-shadow:0 14px 55px #0008;animation:enter .24s ease}
+#season-panel b{display:block;letter-spacing:2px;font-size:11px;color:var(--muted);padding:6px 10px 12px}
+#season-panel button{margin-top:3px;text-align:left;width:100%;border:1px solid transparent;padding:9px;border-radius:15px;transition:background .2s}
+#season-panel small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+#season-panel button>svg{margin-left:auto;opacity:0}
+#season-panel .land{display:grid;place-items:center;border-radius:11px;width:56px;height:46px;background:linear-gradient(140deg,#236584,#123243) center/cover}
+#season-panel [data-mode=winter] .land{background-image:linear-gradient(#00132766,#00132788),url(winter.webp)}
+#season-panel [data-mode=summer] .land{background-image:linear-gradient(#00132744,#00132788),url(summer.webp)}
+#season-panel .land svg{stroke:white;filter:drop-shadow(0 1px 4px #000)}
+#season-panel button:hover{background:#ffffff10}
+#season-panel [aria-pressed=true]{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 47%,transparent);color:var(--accent)}
+#season-panel [aria-pressed=true]>svg{opacity:1}
+#zoom img{height:auto;max-width:100%;width:auto;display:block;margin:0 auto 16px;object-fit:scale-down}
+@media(max-width:750px){.season-pill{height:36px;padding:0 10px;gap:5px}#season-panel{right:-89px}}
+@media(max-width:440px){.season-pill span{display:none}.season-pill{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){#season-panel{animation:none}}

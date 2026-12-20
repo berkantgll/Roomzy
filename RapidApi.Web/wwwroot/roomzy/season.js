@@ -71,3 +71,46 @@
  window.addEventListener('resize',resize);resize();
  });
 })();
+
+// Keep the native select as the source of truth and as a no-enhancement fallback.
+document.addEventListener('DOMContentLoaded',()=>{
+ const select=document.getElementById('season');
+ if(!select || !select.parentElement)return;
+ const modes=[
+  ['auto','Otomatik','Tarihe göre değişir','M12 2a10 10 0 1 0 .01 0M12 6v6l4 2'],
+  ['winter','Kış','Alpler','M12 2v20M3.34 7l17.32 10M3.34 17L20.66 7M9 4l3 3 3-3M9 20l3-3 3 3M4 11l4-1-1-4M17 18l-1-4 4-1M4 13l4 1-1 4M17 6l-1 4 4 1'],
+  ['summer','Yaz','Maldivler','M12 7a5 5 0 1 0 .01 0M12 1v3M12 20v3M1 12h3M20 12h3M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2']
+ ];
+ const icon=d=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+ const wrap=document.createElement('div');
+ wrap.className='seasons';
+ wrap.innerHTML=`<button type="button" class="season-pill" aria-controls="season-panel" aria-expanded="false"></button>
+ <div hidden id="season-panel" role="group" aria-label="Mevsim seçimi">
+ <b>MEVSİM SEÇİMİ</b>${modes.map(([id,title,sub,d])=>`<button type="button" data-mode="${id}">
+ <span class="land">${icon(d)}</span><span>${title}<small>${sub}</small></span>${icon('M5 12l4 4 10-10')}</button>`).join('')}</div>`;
+ const pill=wrap.firstElementChild,panel=wrap.lastElementChild,items=[...panel.querySelectorAll('button')];
+ function update(){
+  const [,name,,d]=modes.find(([id])=>id===select.value);
+  pill.innerHTML=icon(d)+'<span>'+name+'</span>'+icon('M6 9l6 6 6-6');
+  pill.setAttribute('aria-label','Mevsim seçimi, '+name);
+  items.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===select.value)));
+ }
+ function open(on){panel.hidden=!on;pill.setAttribute('aria-expanded',String(on))}
+ pill.onclick=()=>open(panel.hidden);
+ items.forEach(b=>b.onclick=()=>{
+  select.value=b.dataset.mode;select.dispatchEvent(new Event('change',{bubbles:true}));
+  open(false);pill.focus();
+ });
+ wrap.onkeydown=e=>{
+  if(e.key==='Escape'){open(false);pill.focus();return}
+  if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+  e.preventDefault();open(true);
+  const n=items.indexOf(document.activeElement);
+  const next=e.key==='Home'?0:e.key==='End'?2:n<0?modes.findIndex(([id])=>id===select.value):(n+(e.key==='ArrowUp'?2:1))%3;
+  items[next].focus();
+ };
+ document.addEventListener('click',e=>{if(!wrap.contains(e.target))open(false)});
+ wrap.addEventListener('focusout',e=>{if(e.relatedTarget&&!wrap.contains(e.relatedTarget))open(false)});
+ select.addEventListener('change',update);
+ update();select.after(wrap);select.hidden=true;
+});

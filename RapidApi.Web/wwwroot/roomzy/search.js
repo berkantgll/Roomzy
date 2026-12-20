@@ -2,8 +2,76 @@
 'use strict';
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Roomzy — yalnızca arayüz metinlerini yerelleştir. API kimlikleri ve otel adları değişmez.
+const roomTR = (() => {
+ const key = s => String(s??'').trim().toLowerCase().replace(/wi[-‑ ]fi/g,'wifi').replace(/\s+/g,' ').replace(/\.$/,'');
+ const words = new Map([
+ ['spa and wellness center','Spa ve sağlıklı yaşam merkezi'],['spa and wellness centre','Spa ve sağlıklı yaşam merkezi'],
+ ['non-smoking rooms','Sigara içilmeyen odalar'],['beachfront','Denize sıfır'],['room service','Oda servisi'],
+ ['facilities for disabled guests','Engelli misafirler için olanaklar'],['wifi in all areas','Tüm alanlarda Wi-Fi'],
+ ['restaurant','Restoran'],['free wifi','Ücretsiz Wi-Fi'],['family rooms','Aile odaları'],
+ ['pet friendly','Evcil hayvan kabul edilir'],['pets allowed','Evcil hayvan kabul edilir'],
+ ['parking','Otopark'],['free parking','Ücretsiz otopark'],['private parking','Özel otopark'],
+ ['airport shuttle','Havalimanı servisi'],['airport shuttle (free)','Ücretsiz havalimanı servisi'],
+ ['fitness center','Fitness merkezi'],['fitness centre','Fitness merkezi'],['bar','Bar'],['terrace','Teras'],
+ ['outdoor swimming pool','Açık yüzme havuzu'],['indoor swimming pool','Kapalı yüzme havuzu'],
+ ['private beach area','Özel plaj alanı'],['swimming pool','Yüzme havuzu'],['24-hour front desk','24 saat açık resepsiyon'],
+ ['breakfast','Kahvaltı'],['good breakfast','İyi kahvaltı'],['very good breakfast','Çok iyi kahvaltı'],
+ ['excellent breakfast','Mükemmel kahvaltı'],['breakfast included','Kahvaltı dahil'],
+ ['there is no meal option with this room','Bu oda için yemek seçeneği bulunmuyor.'],
+ ['no meals included','Yemek dahil değil'],['room only','Sadece oda'],['all inclusive','Her şey dahil'],
+ ['half board','Yarım pansiyon'],['full board','Tam pansiyon'],['breakfast & dinner included','Kahvaltı ve akşam yemeği dahil'],
+ ['iron','Ütü'],['laptop safe','Dizüstü bilgisayar kasası'],['wardrobe or closet','Gardırop'],['linens','Nevresim takımı'],
+ ['toilet','Tuvalet'],['socket near the bed','Yatak yanında priz'],['heating','Isıtma'],['shower','Duş'],
+ ['towels','Havlular'],['fold-up bed','Katlanabilir yatak'],['extra long beds (> 80 inches)','Ekstra uzun yataklar (203 cm üzeri)'],
+ ['safety deposit box','Kasa'],['streaming service (like netflix)','Netflix gibi yayın hizmetleri'],
+ ['hypoallergenic','Hipoalerjenik'],['hardwood or parquet floors','Ahşap veya parke zemin'],['toilet paper','Tuvalet kâğıdı'],
+ ['air conditioning','Klima'],['upper floors accessible by elevator','Üst katlara asansörle erişim'],
+ ['slippers','Terlik'],['entire unit wheelchair accessible','Odanın tamamına tekerlekli sandalyeyle erişim'],
+ ['minibar','Minibar'],['flat-screen tv','Düz ekran TV'],['tv','TV'],['wake-up service','Uyandırma hizmeti'],
+ ['free toiletries','Ücretsiz banyo malzemeleri'],['telephone','Telefon'],['interconnected room(s) available','Bağlantılı odalar mevcut'],
+ ['soundproofing','Ses yalıtımı'],['private bathroom','Özel banyo'],['satellite channels','Uydu kanalları'],
+ ['hairdryer','Saç kurutma makinesi'],['balcony','Balkon'],['garden','Bahçe'],['bathtub','Küvet'],['electric kettle','Elektrikli su ısıtıcısı'],
+ ['tea/coffee maker in all rooms','Tüm odalarda çay ve kahve makinesi'],['spa','Spa'],['elevator','Asansör'],
+ ['offering free toiletries, this double room includes a private bathroom with a walk-in shower and slippers. the spacious double room offers air conditioning, soundproof walls, a mini-bar, a wardrobe and a flat-screen tv with streaming services. the unit offers 1 bed','Bu geniş çift kişilik odada klima, ses yalıtımlı duvarlar, minibar, gardırop ve çevrim içi yayın hizmetlerini destekleyen düz ekran TV bulunur. Özel banyoda eşiksiz duş, terlik ve ücretsiz banyo malzemeleri vardır. Odada bir yatak bulunur.']
+ ]);
+ const beds = new Map([['twin','tek kişilik yatak'],['single','tek kişilik yatak'],['double','çift kişilik yatak'],['full','çift kişilik yatak'],['king','kral boy yatak'],['king-size','kral boy yatak'],['queen','kraliçe boy yatak'],['queen-size','kraliçe boy yatak'],['sofa','çekyat'],['bunk','ranza'],['large double','büyük çift kişilik yatak'],['extra-large double','ekstra büyük çift kişilik yatak']]);
+ const types=new Map([['twin room','İki Ayrı Yataklı Oda'],['double room','Çift Kişilik Oda'],['single room','Tek Kişilik Oda'],['triple room','Üç Kişilik Oda'],['quadruple room','Dört Kişilik Oda'],['family room','Aile Odası'],['king room','Kral Boy Yataklı Oda'],['queen room','Kraliçe Boy Yataklı Oda'],['double or twin room','Çift Kişilik veya İki Ayrı Yataklı Oda'],['suite','Süit'],['junior suite','Junior Süit'],['apartment','Daire'],['villa','Villa'],['studio','Stüdyo'],['bungalow','Bungalov']]);
+ const extras=new Map([['garden view','Bahçe Manzaralı'],['sea view','Deniz Manzaralı'],['ocean view','Okyanus Manzaralı'],['city view','Şehir Manzaralı'],['pool view','Havuz Manzaralı'],['lake view','Göl Manzaralı'],['mountain view','Dağ Manzaralı'],['balcony','Balkonlu'],['terrace','Teraslı'],['private pool','Özel Havuzlu'],['partial sea view','Kısmi Deniz Manzaralı']]);
+ function name(raw){
+  let [type,extra]=key(raw).split(' with ');
+  const prefix=type.match(/^(standard|superior|deluxe|economy|classic|luxury|budget) /);
+  if(prefix)type=type.slice(prefix[0].length);
+  if(!types.has(type)||(extra&&!extras.has(extra)))return raw;
+  const tier=prefix?({standard:'Standart',superior:'Superior',deluxe:'Deluxe',economy:'Ekonomik',classic:'Klasik',luxury:'Lüks',budget:'Ekonomik'})[prefix[1]]:'';
+  return [extras.get(extra),tier,types.get(type)].filter(Boolean).join(' ');
+ }
+ function text(raw){
+  const k=key(raw);
+  if(words.has(k))return words.get(k);
+  const count=k.match(/^(\d+) (swimming pools?|restaurants?)$/);
+  if(count)return count[1]+(count[2].startsWith('swimming')?' yüzme havuzu':' restoran');
+  const bed=k.match(/^(\d+) (.+?) beds?$/);
+  if(bed&&beds.has(bed[2]))return bed[1]+' '+beds.get(bed[2]);
+  const fee=String(raw??'').match(/^(Continental |Buffet )?breakfast costs (.+?) per person per night\.?$/i);
+  if(fee)return (fee[1]?key(fee[1])==='continental'?'Kontinental kahvaltı':'Açık büfe kahvaltı':'Kahvaltı')+' ücreti kişi başı gecelik '+fee[2]+'.';
+  return raw??'';
+ }
+ return {name,text};
+})();
+
 const safePhoto=u=>/^https:\/\/([a-z0-9-]+\.)*bstatic\.com\//i.test(u||'')?u:'';
-const photo=(url,name)=>safePhoto(url)?`<img loading="lazy" alt="${esc(name)}" src="${esc(url)}">`:'';
+// Ask the image server for a larger rendition only for the hero and viewer.
+function largePhoto(url){
+ return safePhoto(url).replace(/(\/images\/hotel\/)(?:max300|max500|square60|640x200)\//,'$1max1280x900/');
+}
+const photo=(url,name,large=false)=>{
+ const original=safePhoto(url);
+ if(!original)return '';
+ const src=large?largePhoto(original):original;
+ const backup=src!==original?' data-fallback="'+esc(original)+'"':'';
+ return `<img loading="${large?'eager':'lazy'}" alt="${esc(name)}" src="${esc(src)}"${backup}>`;
+};
 const money=p=>p?.value!=null?Number(p.value).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+' '+esc(p.currency):"Fiyat belirtilmedi";
 const read=(key,store="localStorage")=>{try{return JSON.parse(globalThis[store].getItem(key))||{}}catch{return {}}};
 const save=(key,obj,store="localStorage")=>{try{globalThis[store].setItem(key,JSON.stringify(obj))}catch{}};
@@ -109,7 +177,7 @@ async function results(){
    const link='/Stay/Detail?'+p;
    const price=h.priceBreakdown||{},gross=price.grossPrice,old=price.strikethroughPrice,extra=price.excludedPrice;
    const image=safePhoto(h.photoUrls?.[0]);
-   save('stay.rating.'+h.id,{score:h.reviewScore,count:h.reviewCount},"sessionStorage");
+   save('stay.rating.'+h.id,{score:h.reviewScore,count:h.reviewCount,cover:image.replace('/square60/','/max500/')},"sessionStorage");
    return `<article class="hotel-card"><div class="hotel-media">
     ${image?'<img loading="lazy" src="'+esc(image.replace('/square60/','/max500/'))+'" data-fallback="'+esc(image)+'" alt="'+esc(h.name)+'">':''}${heart(h.id,h.name,link)}
     ${h.isPreferred?'<span class="media-badge">Öne çıkan</span>':''}</div>
@@ -137,17 +205,24 @@ async function detail(){
  if(!h.hotel_name)throw Error(h.message||"Otel bilgileri alınamadı.");
  const r=h.rooms||{},offers=h.block||[],cost=h.composite_price_breakdown||{},rating=read('stay.rating.'+h.hotel_id,"sessionStorage");
  const images=[...new Set(Object.values(r).flatMap(o=>(o.photos||[]).map(i=>safePhoto(i.url_original)||safePhoto(i.url_max300))).filter(Boolean))];
+ // Keep the same cover as the search result when the detail page follows a search.
+ const cover=safePhoto(rating.cover);
+ if(cover){
+  const key=url=>url.split('?')[0].split('/').pop();
+  const at=images.findIndex(u=>key(u)===key(cover));
+  images.unshift(at<0?cover:images.splice(at,1)[0]);
+ }
  const section=(title,body)=>body?`<section class="detail-block"><h2 class="block-title">${title}</h2>${body}</section>`:'';
- const gallery=images.map((u,i)=>`<button data-image="${i}" class="gallery-item ${i===0?'gallery-main':''}">${photo(u,h.hotel_name+' '+(i+1))}${i===4?'<span class="gallery-overlay">Tümü ('+images.length+')</span>':''}</button>`);
- const facilities=(h.facilities_block?.facilities||[]).map(f=>`<div class="col-6 col-md-4"><div class="facility-item"><span class="facility-icon">✓</span><span class="facility-text">${esc(f.name)}</span></div></div>`).join('');
+ const gallery=images.map((u,i)=>`<button data-image="${i}" class="gallery-item ${i===0?'gallery-main':''}">${photo(u,h.hotel_name+' '+(i+1),i===0)}${i===4?'<span class="gallery-overlay">Tümü ('+images.length+')</span>':''}</button>`);
+ const facilities=(h.facilities_block?.facilities||[]).map(f=>`<div class="col-6 col-md-4"><div class="facility-item"><span class="facility-icon">✓&ensp;</span><span class="facility-text">${esc(roomTR.text(f.name))}</span></div></div>`).join('');
  const rows=offers.map(b=>{
   const room=r[String(b.room_id)]||{},pic=room.photos?.[0];
-  const bed=(room.bed_configurations||[]).flatMap(c=>c.bed_types||[]).map(t=>t.name_with_count).join(', ');
-  return `<article class="room-card"><div class="room-media">${photo(pic?.url_original||pic?.url_max300,b.room_name)}</div>
-  <div class="room-info"><h3 class="room-name">${esc(b.room_name)}</h3><p>${esc(bed)} ${b.room_surface_in_m2?' · '+esc(b.room_surface_in_m2)+' m²':''}${b.max_occupancy?' · En fazla '+esc(b.max_occupancy)+' kişi':''}</p>
-  <p>${b.breakfast_included===1?'Kahvaltı dahil':esc(b.mealplan)}</p>
+  const bed=(room.bed_configurations||[]).flatMap(c=>c.bed_types||[]).map(t=>roomTR.text(t.name_with_count)).join(', ');
+  return `<article class="room-card"><div class="room-media">${photo(pic?.url_original||pic?.url_max300,roomTR.name(b.room_name))}</div>
+  <div class="room-info"><h3 class="room-name">${esc(roomTR.name(b.room_name))}</h3><p>${esc(bed)} ${b.room_surface_in_m2?' · '+esc(b.room_surface_in_m2)+' m²':''}${b.max_occupancy?' · En fazla '+esc(b.max_occupancy)+' kişi':''}</p>
+  <p>${b.breakfast_included===1?'Kahvaltı dahil':esc(roomTR.text(b.mealplan))}</p>
   ${b.refundable===1?`<p class="policy-text">İade edilebilir ${esc(b.refundable_until)}</p>`:''}
-  ${room.description?`<details><summary>Oda ayrıntıları</summary><p>${esc(room.description)}</p><p>${(room.facilities||[]).map(f=>esc(f.name)).join(' · ')}</p></details>`:''}</div>
+  ${room.description?`<details><summary>Oda ayrıntıları</summary><p>${esc(roomTR.text(room.description))}</p><p>${(room.facilities||[]).map(f=>esc(roomTR.text(f.name))).join(' · ')}</p></details>`:''}</div>
   <div class="room-price"><span class="price-meta">Konaklama tutarı</span><span class="price">${money(b.product_price_breakdown?.gross_amount)}</span></div></article>`;
  }).join('');
  const line=(k,v)=>`<div><dt>${k}</dt><dd>${v}</dd></div>`;
@@ -167,7 +242,14 @@ async function detail(){
  <a class="btn btn-book w-100" href="#rooms">Odaları incele</a><a class="d-block text-center mt-3" href="/#ara">Tarihleri değiştir</a></div></aside></div>
  ${section('Oda fotoğrafları',gallery.length?`<div class="strip">${gallery.join('')}</div>`:'')}`;
  const modal=$('zoom');let at=0;
- function zoom(i){at=(i+images.length)%images.length;modal.querySelector('img').src=images[at];$('photoNo').textContent=(at+1)+' / '+images.length;if(!modal.open)modal.showModal()}
+ function zoom(i){at=(i+images.length)%images.length;const img=modal.querySelector('img');
+ img.style.visibility='visible';
+ img.alt=h.hotel_name+' · '+(at+1);
+ delete img.dataset.fallback;
+ const high=largePhoto(images[at]);
+ if(high!==images[at])img.dataset.fallback=images[at];
+ img.src=high;
+ $('photoNo').textContent=(at+1)+' / '+images.length;if(!modal.open)modal.showModal()}
  $('hotel').onclick=e=>{let b=e.target.closest('[data-image]');if(b)zoom(+b.dataset.image)};
  $('prev').onclick=()=>zoom(at-1);$('next').onclick=()=>zoom(at+1);
  modal.onkeydown=e=>{if(e.key==='ArrowLeft')zoom(at-1);if(e.key==='ArrowRight')zoom(at+1)};
@@ -178,6 +260,15 @@ document.addEventListener("error", e=>{
  if(img.dataset.fallback && img.src!==img.dataset.fallback){
   img.src=img.dataset.fallback;
   delete img.dataset.fallback;
+  }else if(img.closest?.('.gallery-main')&&img.parentElement.closest('.hotel-gallery')){
+  const next=img.parentElement.nextElementSibling;
+  if(next && !img.dataset.replaced){
+   img.dataset.replaced='1';
+   img.parentElement.dataset.image=next.dataset.image;
+   img.src=next.querySelector('img').src;
+  }else img.style.visibility='hidden';
+ }else if(img.closest?.('#zoom')){
+  img.alt='Bu fotoğraf yüklenemedi.';
  }else img.style.visibility="hidden";
 },true);
 if($("toggleFilters"))$("toggleFilters").onclick=()=>{$("toggleFilters").setAttribute("aria-expanded",String($("filters").classList.toggle("open")))};
