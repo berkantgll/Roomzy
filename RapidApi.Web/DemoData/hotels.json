@@ -1,0 +1,578 @@
+{
+  "demo-1": {
+    "data": [
+      {
+        "id": 98000010,
+        "name": "Boğaz Panorama · Demo",
+        "reviewScore": 9.6,
+        "reviewCount": 113,
+        "reviewScoreWord": "Exceptional",
+        "propertyClass": 5,
+        "wishlistName": "İstanbul",
+        "countryCode": "tr",
+        "latitude": 41.0082,
+        "longitude": 28.9784,
+        "photoUrls": [
+          "/roomzy/bodrum.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 8100,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": true
+      },
+      {
+        "id": 98000011,
+        "name": "Boğaz Avlu · Demo",
+        "reviewScore": 8.4,
+        "reviewCount": 174,
+        "reviewScoreWord": "Very Good",
+        "propertyClass": 3,
+        "wishlistName": "İstanbul",
+        "countryCode": "tr",
+        "latitude": 41.0082,
+        "longitude": 28.9784,
+        "photoUrls": [
+          "/roomzy/bodrum.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 4900,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": false
+      },
+      {
+        "id": 98000012,
+        "name": "Boğaz Teras · Demo",
+        "reviewScore": 9.1,
+        "reviewCount": 235,
+        "reviewScoreWord": "Wonderful",
+        "propertyClass": 4,
+        "wishlistName": "İstanbul",
+        "countryCode": "tr",
+        "latitude": 41.0082,
+        "longitude": 28.9784,
+        "photoUrls": [
+          "/roomzy/bodrum.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 6480,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": false
+      }
+    ],
+    "meta": {
+      "currentPage": 1,
+      "totalPage": 1,
+      "totalRecords": 3,
+      "limit": 20
+    },
+    "status": true,
+    "message": "Demo"
+  },
+  "demo-2": {
+    "data": [
+      {
+        "id": 98000020,
+        "name": "Mandalina Panorama · Demo",
+        "reviewScore": 9.6,
+        "reviewCount": 128,
+        "reviewScoreWord": "Exceptional",
+        "propertyClass": 5,
+        "wishlistName": "Bodrum",
+        "countryCode": "tr",
+        "latitude": 37.034,
+        "longitude": 27.43,
+        "photoUrls": [
+          "/roomzy/bodrum.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 9700,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": true
+      },
+      {
+        "id": 98000021,
+        "name": "Mandalina Avlu · Demo",
+        "reviewScore": 8.4,
+        "reviewCount": 189,
+        "reviewScoreWord": "Very Good",
+        "propertyClass": 3,
+        "wishlistName": "Bodrum",
+        "countryCode": "tr",
+        "latitude": 37.034,
+        "longitude": 27.43,
+        "photoUrls": [
+          "/roomzy/bodrum.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 6500,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": false
+      },
+      {
+        "id": 98000022,
+        "name": "Mandalina Teras · Demo",
+        "reviewScore": 9.1,
+        "reviewCount": 250,
+        "reviewScoreWord": "Wonderful",
+        "propertyClass": 4,
+        "wishlistName": "Bodrum",
+        "countryCode": "tr",
+        "latitude": 37.034,
+        "longitude": 27.43,
+        "photoUrls": [
+          "/roomzy/bodrum.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 8080,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": false
+      }
+    ],
+    "meta": {
+      "currentPage": 1,
+      "totalPage": 1,
+      "totalRecords": 3,
+      "limit": 20
+    },
+    "status": true,
+    "message": "Demo"
+  },
+  "demo-3": {
+    "data": [
+      {
+        "id": 98000030,
+        "name": "Turunç Panorama · Demo",
+        "reviewScore": 9.6,
+        "reviewCount": 143,
+        "reviewScoreWord": "Exceptional",
+        "propertyClass": 5,
+        "wishlistName": "Antalya",
+        "countryCode": "tr",
+        "latitude": 36.89,
+        "longitude": 30.7,
+        "photoUrls": [
+          "/roomzy/summer.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 8580,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": true
+      },
+      {
+        "id": 98000031,
+        "name": "Turunç Avlu · Demo",
+        "reviewScore": 8.4,
+        "reviewCount": 204,
+        "reviewScoreWord": "Very Good",
+        "propertyClass": 3,
+        "wishlistName": "Antalya",
+        "countryCode": "tr",
+        "latitude": 36.89,
+        "longitude": 30.7,
+        "photoUrls": [
+          "/roomzy/summer.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 5380,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": false
+      },
+      {
+        "id": 98000032,
+        "name": "Turunç Teras · Demo",
+        "reviewScore": 9.1,
+        "reviewCount": 265,
+        "reviewScoreWord": "Wonderful",
+        "propertyClass": 4,
+        "wishlistName": "Antalya",
+        "countryCode": "tr",
+        "latitude": 36.89,
+        "longitude": 30.7,
+        "photoUrls": [
+          "/roomzy/summer.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 6960,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": false
+      }
+    ],
+    "meta": {
+      "currentPage": 1,
+      "totalPage": 1,
+      "totalRecords": 3,
+      "limit": 20
+    },
+    "status": true,
+    "message": "Demo"
+  },
+  "demo-4": {
+    "data": [
+      {
+        "id": 98000040,
+        "name": "Peri Panorama · Demo",
+        "reviewScore": 9.6,
+        "reviewCount": 158,
+        "reviewScoreWord": "Exceptional",
+        "propertyClass": 5,
+        "wishlistName": "Kapadokya",
+        "countryCode": "tr",
+        "latitude": 38.64,
+        "longitude": 34.83,
+        "photoUrls": [
+          "/roomzy/kapadokya.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 8900,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": true
+      },
+      {
+        "id": 98000041,
+        "name": "Peri Avlu · Demo",
+        "reviewScore": 8.4,
+        "reviewCount": 219,
+        "reviewScoreWord": "Very Good",
+        "propertyClass": 3,
+        "wishlistName": "Kapadokya",
+        "countryCode": "tr",
+        "latitude": 38.64,
+        "longitude": 34.83,
+        "photoUrls": [
+          "/roomzy/kapadokya.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 5700,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": false
+      },
+      {
+        "id": 98000042,
+        "name": "Peri Teras · Demo",
+        "reviewScore": 9.1,
+        "reviewCount": 280,
+        "reviewScoreWord": "Wonderful",
+        "propertyClass": 4,
+        "wishlistName": "Kapadokya",
+        "countryCode": "tr",
+        "latitude": 38.64,
+        "longitude": 34.83,
+        "photoUrls": [
+          "/roomzy/kapadokya.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 7280,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": false
+      }
+    ],
+    "meta": {
+      "currentPage": 1,
+      "totalPage": 1,
+      "totalRecords": 3,
+      "limit": 20
+    },
+    "status": true,
+    "message": "Demo"
+  },
+  "demo-5": {
+    "data": [
+      {
+        "id": 98000050,
+        "name": "Alp Panorama · Demo",
+        "reviewScore": 9.6,
+        "reviewCount": 173,
+        "reviewScoreWord": "Exceptional",
+        "propertyClass": 5,
+        "wishlistName": "Zermatt",
+        "countryCode": "ch",
+        "latitude": 46.02,
+        "longitude": 7.75,
+        "photoUrls": [
+          "/roomzy/winter.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 18800,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": true
+      },
+      {
+        "id": 98000051,
+        "name": "Alp Avlu · Demo",
+        "reviewScore": 8.4,
+        "reviewCount": 234,
+        "reviewScoreWord": "Very Good",
+        "propertyClass": 3,
+        "wishlistName": "Zermatt",
+        "countryCode": "ch",
+        "latitude": 46.02,
+        "longitude": 7.75,
+        "photoUrls": [
+          "/roomzy/winter.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 15600,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": false
+      },
+      {
+        "id": 98000052,
+        "name": "Alp Teras · Demo",
+        "reviewScore": 9.1,
+        "reviewCount": 295,
+        "reviewScoreWord": "Wonderful",
+        "propertyClass": 4,
+        "wishlistName": "Zermatt",
+        "countryCode": "ch",
+        "latitude": 46.02,
+        "longitude": 7.75,
+        "photoUrls": [
+          "/roomzy/winter.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 17180,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": false
+      }
+    ],
+    "meta": {
+      "currentPage": 1,
+      "totalPage": 1,
+      "totalRecords": 3,
+      "limit": 20
+    },
+    "status": true,
+    "message": "Demo"
+  },
+  "demo-6": {
+    "data": [
+      {
+        "id": 98000060,
+        "name": "Mercan Panorama · Demo",
+        "reviewScore": 9.6,
+        "reviewCount": 188,
+        "reviewScoreWord": "Exceptional",
+        "propertyClass": 5,
+        "wishlistName": "Maldivler",
+        "countryCode": "mv",
+        "latitude": 4.175,
+        "longitude": 73.509,
+        "photoUrls": [
+          "/roomzy/summer.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 22400,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": true
+      },
+      {
+        "id": 98000061,
+        "name": "Mercan Avlu · Demo",
+        "reviewScore": 8.4,
+        "reviewCount": 249,
+        "reviewScoreWord": "Very Good",
+        "propertyClass": 3,
+        "wishlistName": "Maldivler",
+        "countryCode": "mv",
+        "latitude": 4.175,
+        "longitude": 73.509,
+        "photoUrls": [
+          "/roomzy/summer.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 19200,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": false
+      },
+      {
+        "id": 98000062,
+        "name": "Mercan Teras · Demo",
+        "reviewScore": 9.1,
+        "reviewCount": 310,
+        "reviewScoreWord": "Wonderful",
+        "propertyClass": 4,
+        "wishlistName": "Maldivler",
+        "countryCode": "mv",
+        "latitude": 4.175,
+        "longitude": 73.509,
+        "photoUrls": [
+          "/roomzy/summer.webp"
+        ],
+        "priceBreakdown": {
+          "grossPrice": {
+            "value": 20780,
+            "currency": "TRY"
+          },
+          "excludedPrice": {
+            "value": 0,
+            "currency": "TRY"
+          }
+        },
+        "checkinDate": "2027-02-10",
+        "checkoutDate": "2027-02-12",
+        "isPreferred": false
+      }
+    ],
+    "meta": {
+      "currentPage": 1,
+      "totalPage": 1,
+      "totalRecords": 3,
+      "limit": 20
+    },
+    "status": true,
+    "message": "Demo"
+  }
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "demo-1",
+    "dest_id": "-900001",
+    "dest_type": "city",
+    "name": "İstanbul",
+    "label": "İstanbul, Türkiye · Demo",
+    "country": "Türkiye",
+    "region": "Marmara",
+    "image_url": "/roomzy/bodrum.webp",
+    "hotels": 3,
+    "latitude": 41.0082,
+    "longitude": 28.9784
+  },
+  {
+    "id": "demo-2",
+    "dest_id": "-900002",
+    "dest_type": "city",
+    "name": "Bodrum",
+    "label": "Bodrum, Türkiye · Demo",
+    "country": "Türkiye",
+    "region": "Muğla",
+    "image_url": "/roomzy/bodrum.webp",
+    "hotels": 3,
+    "latitude": 37.034,
+    "longitude": 27.43
+  },
+  {
+    "id": "demo-3",
+    "dest_id": "-900003",
+    "dest_type": "city",
+    "name": "Antalya",
+    "label": "Antalya, Türkiye · Demo",
+    "country": "Türkiye",
+    "region": "Akdeniz",
+    "image_url": "/roomzy/summer.webp",
+    "hotels": 3,
+    "latitude": 36.89,
+    "longitude": 30.7
+  },
+  {
+    "id": "demo-4",
+    "dest_id": "-900004",
+    "dest_type": "city",
+    "name": "Kapadokya",
+    "label": "Kapadokya, Türkiye · Demo",
+    "country": "Türkiye",
+    "region": "Nevşehir",
+    "image_url": "/roomzy/kapadokya.webp",
+    "hotels": 3,
+    "latitude": 38.64,
+    "longitude": 34.83
+  },
+  {
+    "id": "demo-5",
+    "dest_id": "-900005",
+    "dest_type": "city",
+    "name": "Zermatt",
+    "label": "Zermatt, İsviçre · Demo",
+    "country": "İsviçre",
+    "region": "Valais",
+    "image_url": "/roomzy/winter.webp",
+    "hotels": 3,
+    "latitude": 46.02,
+    "longitude": 7.75
+  },
+  {
+    "id": "demo-6",
+    "dest_id": "-900006",
+    "dest_type": "country",
+    "name": "Maldivler",
+    "label": "Maldivler · Demo",
+    "country": "Maldivler",
+    "region": "Malé",
+    "image_url": "/roomzy/summer.webp",
+    "hotels": 3,
+    "latitude": 4.175,
+    "longitude": 73.509
+  }
+]

@@ -60,7 +60,9 @@ const roomTR = (() => {
  return {name,text};
 })();
 
-const safePhoto=u=>/^https:\/\/([a-z0-9-]+\.)*bstatic\.com\//i.test(u||'')?u:'';
+const demoMode=!!$('demoNotice');
+const demoPhotos=['/roomzy/summer.webp','/roomzy/winter.webp','/roomzy/bodrum.webp','/roomzy/kapadokya.webp'];
+const safePhoto=u=>demoMode && demoPhotos.includes(u)?u:/^https:\/\/([a-z0-9-]+\.)*bstatic\.com\//i.test(u||'')?u:'';
 // Ask the image server for a larger rendition only for the hero and viewer.
 function largePhoto(url){
  return safePhoto(url).replace(/(\/images\/hotel\/)(?:max300|max500|square60|640x200)\//,'$1max1280x900/');
@@ -75,7 +77,7 @@ const photo=(url,name,large=false)=>{
 const money=p=>p?.value!=null?Number(p.value).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})+' '+esc(p.currency):"Fiyat belirtilmedi";
 const read=(key,store="localStorage")=>{try{return JSON.parse(globalThis[store].getItem(key))||{}}catch{return {}}};
 const save=(key,obj,store="localStorage")=>{try{globalThis[store].setItem(key,JSON.stringify(obj))}catch{}};
-let favorites=read('stay.favs');
+let favorites=read((demoMode?'demo.favs':'stay.favs'));
 function heart(id,name,link){
  return `<button class="fav-btn" type="button" data-id="${esc(id)}" data-name="${esc(name)}" data-link="${esc(link)}" aria-label="Favori durumunu değiştir" aria-pressed="${!!favorites[id]}">${favorites[id]?'♥':'♡'}</button>`;
 }
@@ -90,19 +92,28 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('.fav-btn[data-id]');if(!b)return;
  const {id,name,link}=b.dataset;
  if(favorites[id])delete favorites[id];else favorites[id]={name,link};
- save('stay.favs',favorites);b.setAttribute('aria-pressed',String(!!favorites[id]));b.textContent=favorites[id]?'♥':'♡';
+ save((demoMode?'demo.favs':'stay.favs'),favorites);b.setAttribute('aria-pressed',String(!!favorites[id]));b.textContent=favorites[id]?'♥':'♡';
  if($('only')?.checked) $('filters').dispatchEvent(new Event('input'));
 });
 async function load(path,params,signal){
  const response=await fetch(path+'?'+params,{signal,headers:{Accept:'application/json'}});
+ const mode=response.headers?.get('X-Roomzy-Mode');
+ if(mode==='restart'||(mode==='demo'&&!demoMode)){
+  location.replace('/?modeChanged=1');
+  throw Error('Çalışma modu değişti. Yeniden konum seç.');
+ }
+ if(!response.ok && mode==='demo'){
+  const data=await response.json();throw Error(data.message||'Demo verisi alınamadı.');
+ }
  if(!response.ok)throw Error(response.status===400?'Arama bilgilerini ve tarihleri kontrol et.':`Servis yanıt vermedi (${response.status}). Tekrar deneyebilirsin.`);
  return response.json();
 }
 function home(){
+ if(q.has('modeChanged'))$('notice').textContent='Çalışma modu değişti. Lütfen konumunu yeniden seç.';
  const f=$('ara'),dest=$('destination'),box=$('choices'),loc=$('loc'),start=$('checkin'),end=$('checkout');
  const iso=dt=>[dt.getFullYear(),String(dt.getMonth()+1).padStart(2,'0'),String(dt.getDate()).padStart(2,'0')].join('-');
  const after=(dt,n)=>{let t=new Date(dt+'T12:00:00');t.setDate(t.getDate()+n);return iso(t)};
- const saved=read('stay.search',"sessionStorage");
+ const saved=read((demoMode?'demo.search':'stay.search'),"sessionStorage");
  start.min=iso(new Date());start.value=saved.CheckinDate>=start.min?saved.CheckinDate:after(start.min,1);
  end.value=saved.CheckoutDate||after(start.value,2);
  start.onchange=()=>{if(start.value){end.min=after(start.value,1);if(end.value<end.min)end.value=end.min;}}; start.onchange();
@@ -114,6 +125,14 @@ function home(){
   a.innerHTML=Array.from({length:Number($('kids').value)},(_,i)=>`<label>${i+1}. çocuk<select required name="ChildAges" class="form-select"><option value="">Yaş seç</option>${Array.from({length:18},(_,age)=>`<option value="${age}" ${String(age)===values[i]?'selected':''}>${age} yaş</option>`).join('')}</select></label>`).join('');
  }
  ages(saved.ages);
+ if(demoMode){
+  dest.placeholder='İstanbul';
+  $('currency').value='TRY';
+  $('currency').disabled=true;
+  const hidden=document.createElement('input');hidden.type='hidden';hidden.name='CurrencyCode';hidden.value='TRY';f.append(hidden);
+  f.elements.adults.value='2'; f.elements.rooms.value='1'; $('kids').value='0'; ages([]);
+  f.querySelectorAll('.counter button').forEach(b=>b.disabled=true);
+ }
  f.querySelectorAll('.counter').forEach(c=>c.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   const i=c.querySelector('input');i.value=Math.max(+c.dataset.min,Math.min(+c.dataset.max,+i.value+(b.dataset.action==='plus'?1:-1)));if(i.id==='kids') ages();
@@ -129,7 +148,7 @@ function home(){
    try{
     const data=cache.get(term)||await load('/Home/SearchLocations',new URLSearchParams({query:term}),action.signal);
     if(v!==version)return;cache.set(term,data);
-    box.textContent=data.length?'':'Konum bulunamadı. Başka bir ad dene.';
+    box.textContent=data.length?'':demoMode?'Demo için İstanbul veya Bodrum gibi bir konum seç.':'Konum bulunamadı. Başka bir ad dene.';
     for(const item of data){
      const b=document.createElement('button');b.type='button';b.textContent=item.label||item.name;
      b.onclick=()=>{loc.value=item.id;dest.value=b.textContent;box.hidden=true;$('notice').textContent='';};
@@ -143,7 +162,7 @@ function home(){
  document.querySelectorAll('.destination-card').forEach(c=>c.onclick=()=>{const text=c.querySelector('h3').textContent;dest.value=({Maldivler:'Maldives',Kapadokya:'Cappadocia'})[text]||text;dest.focus();suggest(true)});
  f.onsubmit=e=>{
   if(!loc.value){e.preventDefault();dest.focus();suggest(true);$('notice').textContent='Önerilerden bir konum seç.';return}
-  const data=new FormData(f);save('stay.search',{...Object.fromEntries(data),ages:data.getAll('ChildAges')},"sessionStorage");
+  const data=new FormData(f);save((demoMode?'demo.search':'stay.search'),{...Object.fromEntries(data),ages:data.getAll('ChildAges')},"sessionStorage");
  };
 }
 const date=s=>new Date(s+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'});
@@ -177,7 +196,7 @@ async function results(){
    const link='/Stay/Detail?'+p;
    const price=h.priceBreakdown||{},gross=price.grossPrice,old=price.strikethroughPrice,extra=price.excludedPrice;
    const image=safePhoto(h.photoUrls?.[0]);
-   save('stay.rating.'+h.id,{score:h.reviewScore,count:h.reviewCount,cover:image.replace('/square60/','/max500/')},"sessionStorage");
+   save((demoMode?'demo.rating.':'stay.rating.')+h.id,{score:h.reviewScore,count:h.reviewCount,cover:image.replace('/square60/','/max500/')},"sessionStorage");
    return `<article class="hotel-card"><div class="hotel-media">
     ${image?'<img loading="lazy" src="'+esc(image.replace('/square60/','/max500/'))+'" data-fallback="'+esc(image)+'" alt="'+esc(h.name)+'">':''}${heart(h.id,h.name,link)}
     ${h.isPreferred?'<span class="media-badge">Öne çıkan</span>':''}</div>
@@ -203,7 +222,7 @@ async function detail(){
  busy();
  const h=await load('/Hotel/HotelDetail',q);
  if(!h.hotel_name)throw Error(h.message||"Otel bilgileri alınamadı.");
- const r=h.rooms||{},offers=h.block||[],cost=h.composite_price_breakdown||{},rating=read('stay.rating.'+h.hotel_id,"sessionStorage");
+ const r=h.rooms||{},offers=h.block||[],cost=h.composite_price_breakdown||{},rating=read((demoMode?'demo.rating.':'stay.rating.')+h.hotel_id,"sessionStorage");
  const images=[...new Set(Object.values(r).flatMap(o=>(o.photos||[]).map(i=>safePhoto(i.url_original)||safePhoto(i.url_max300))).filter(Boolean))];
  // Keep the same cover as the search result when the detail page follows a search.
  const cover=safePhoto(rating.cover);
@@ -272,6 +291,11 @@ document.addEventListener("error", e=>{
  }else img.style.visibility="hidden";
 },true);
 if($("toggleFilters"))$("toggleFilters").onclick=()=>{$("toggleFilters").setAttribute("aria-expanded",String($("filters").classList.toggle("open")))};
+if(demoMode){
+ const style=document.createElement('style');
+ style.textContent='.counter button:disabled{opacity:.4;cursor:default}.hotel-gallery.few{height:clamp(220px,34vw,460px)}.hotel-gallery.few .gallery-main{flex:1}';
+ document.head.append(style);
+}
 const page=document.body.dataset.page;
 if(page==='home')home();
 if(page==='list')results().catch(fail);

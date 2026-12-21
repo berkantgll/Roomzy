@@ -1,21 +1,26 @@
 ﻿using Microsoft.AspNetCore.WebUtilities;
+using Microsoft.Extensions.Caching.Memory;
+using RapidApi.Web.DTOs.HotelDetailDtos;
 using RapidApi.Web.DTOs.HotelDtos;
 using RapidApi.Web.DTOs.LocationDtos;
 using RapidApi.Web.Services.Interfaces;
 using RapidApi.Web.ViewModels;
 using System.Globalization;
 using System.Net.Http.Json;
-using RapidApi.Web.DTOs.HotelDetailDtos;
 
 namespace RapidApi.Web.Services.Implementations
 {
     public class BookingService : IBookingService
     {
         private readonly HttpClient _httpClient;
+        private readonly IMemoryCache _memoryCache;
 
-        public BookingService(IHttpClientFactory httpClientFactory)
+        public BookingService(
+            IHttpClientFactory httpClientFactory,
+            IMemoryCache memoryCache)
         {
             _httpClient = httpClientFactory.CreateClient("BookingApi");
+            _memoryCache = memoryCache;
         }
 
         public async Task<List<LocationDto>> SearchLocationsAsync(
@@ -24,6 +29,16 @@ namespace RapidApi.Web.Services.Implementations
             if (string.IsNullOrWhiteSpace(query))
             {
                 return new List<LocationDto>();
+            }
+
+            var cacheKey =
+                $"locations:{query.Trim().ToLowerInvariant()}";
+
+            if (_memoryCache.TryGetValue(
+                cacheKey, out List<LocationDto>? cachedLocations)
+                && cachedLocations != null)
+            {
+                return cachedLocations;
             }
 
             var encodedQuery = Uri.EscapeDataString(query.Trim());
@@ -40,7 +55,17 @@ namespace RapidApi.Web.Services.Implementations
                     "Konum bilgileri alınamadı.");
             }
 
-            return response.Data ?? new List<LocationDto>();
+            var locations = response.Data ?? new List<LocationDto>();
+
+            if (locations.Count > 0)
+            {
+                _memoryCache.Set(
+                    cacheKey,
+                    locations,
+                    TimeSpan.FromHours(24));
+            }
+
+            return locations;
         }
 
         public async Task<HotelResponseDto> SearchHotelsAsync(
@@ -82,6 +107,15 @@ namespace RapidApi.Web.Services.Implementations
             var url = QueryHelpers.AddQueryString(
                 "stays/search", parameters);
 
+            var cacheKey = $"hotels:{url}";
+
+            if (_memoryCache.TryGetValue(
+                cacheKey, out HotelResponseDto? cachedHotels)
+                && cachedHotels != null)
+            {
+                return cachedHotels;
+            }
+
             var response = await _httpClient
                 .GetFromJsonAsync<HotelResponseDto>(url);
 
@@ -91,10 +125,19 @@ namespace RapidApi.Web.Services.Implementations
                     "Otel bilgileri alınamadı.");
             }
 
+            if (response.Data != null && response.Data.Any())
+            {
+                _memoryCache.Set(
+                    cacheKey,
+                    response,
+                    TimeSpan.FromMinutes(10));
+            }
+
             return response;
         }
+
         public async Task<HotelDetailDto> GetHotelDetailAsync(
-    HotelDetailViewModel model)
+            HotelDetailViewModel model)
         {
             var parameters = new Dictionary<string, string?>
             {
@@ -126,6 +169,15 @@ namespace RapidApi.Web.Services.Implementations
             var url = QueryHelpers.AddQueryString(
                 "stays/detail", parameters);
 
+            var cacheKey = $"hotel-detail:{url}";
+
+            if (_memoryCache.TryGetValue(
+                cacheKey, out HotelDetailDto? cachedDetail)
+                && cachedDetail != null)
+            {
+                return cachedDetail;
+            }
+
             var response = await _httpClient
                 .GetFromJsonAsync<HotelDetailResponseDto>(url);
 
@@ -137,6 +189,11 @@ namespace RapidApi.Web.Services.Implementations
                 throw new InvalidOperationException(
                     "Otel detay bilgileri alınamadı.");
             }
+
+            _memoryCache.Set(
+                cacheKey,
+                response.Data,
+                TimeSpan.FromMinutes(15));
 
             return response.Data;
         }

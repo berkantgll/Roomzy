@@ -1,0 +1,1658 @@
+{
+  "98000010": {
+    "hotel_id": 98000010,
+    "hotel_name": "Boğaz Panorama · Demo",
+    "address": "İstanbul",
+    "hotel_address_line": "İstanbul · Temsili konum",
+    "city": "İstanbul",
+    "country_trans": "Türkiye",
+    "latitude": 41.0082,
+    "longitude": 28.9784,
+    "review_nr": 113,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Spa ve sağlıklı yaşam merkezi"
+        }
+      ]
+    },
+    "rooms": {
+      "98010010": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010010,
+            "url_original": "/roomzy/bodrum.webp",
+            "url_max300": "/roomzy/bodrum.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "1 kral boy yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010010,
+        "room_name": "Manzaralı Süit",
+        "max_occupancy": "2",
+        "breakfast_included": 1,
+        "mealplan": "Kahvaltı dahil",
+        "room_surface_in_m2": 48,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 8100,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 4050,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 8100,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 8100,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000011": {
+    "hotel_id": 98000011,
+    "hotel_name": "Boğaz Avlu · Demo",
+    "address": "İstanbul",
+    "hotel_address_line": "İstanbul · Temsili konum",
+    "city": "İstanbul",
+    "country_trans": "Türkiye",
+    "latitude": 41.0082,
+    "longitude": 28.9784,
+    "review_nr": 174,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Otopark"
+        }
+      ]
+    },
+    "rooms": {
+      "98010011": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010011,
+            "url_original": "/roomzy/bodrum.webp",
+            "url_max300": "/roomzy/bodrum.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "2 tek kişilik yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010011,
+        "room_name": "Standart Oda",
+        "max_occupancy": "2",
+        "breakfast_included": 0,
+        "mealplan": "Sadece oda",
+        "room_surface_in_m2": 24,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 4900,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 2450,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 4900,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 4900,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000012": {
+    "hotel_id": 98000012,
+    "hotel_name": "Boğaz Teras · Demo",
+    "address": "İstanbul",
+    "hotel_address_line": "İstanbul · Temsili konum",
+    "city": "İstanbul",
+    "country_trans": "Türkiye",
+    "latitude": 41.0082,
+    "longitude": 28.9784,
+    "review_nr": 235,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Oda servisi"
+        }
+      ]
+    },
+    "rooms": {
+      "98010012": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010012,
+            "url_original": "/roomzy/bodrum.webp",
+            "url_max300": "/roomzy/bodrum.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "1 çift kişilik yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010012,
+        "room_name": "Teraslı Oda",
+        "max_occupancy": "2",
+        "breakfast_included": 1,
+        "mealplan": "Kahvaltı dahil",
+        "room_surface_in_m2": 32,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 6480,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 3240,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 6480,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 6480,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000020": {
+    "hotel_id": 98000020,
+    "hotel_name": "Mandalina Panorama · Demo",
+    "address": "Bodrum",
+    "hotel_address_line": "Bodrum · Temsili konum",
+    "city": "Bodrum",
+    "country_trans": "Türkiye",
+    "latitude": 37.034,
+    "longitude": 27.43,
+    "review_nr": 128,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Spa ve sağlıklı yaşam merkezi"
+        }
+      ]
+    },
+    "rooms": {
+      "98010020": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010020,
+            "url_original": "/roomzy/bodrum.webp",
+            "url_max300": "/roomzy/bodrum.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "1 kral boy yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010020,
+        "room_name": "Manzaralı Süit",
+        "max_occupancy": "2",
+        "breakfast_included": 1,
+        "mealplan": "Kahvaltı dahil",
+        "room_surface_in_m2": 48,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 9700,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 4850,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 9700,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 9700,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000021": {
+    "hotel_id": 98000021,
+    "hotel_name": "Mandalina Avlu · Demo",
+    "address": "Bodrum",
+    "hotel_address_line": "Bodrum · Temsili konum",
+    "city": "Bodrum",
+    "country_trans": "Türkiye",
+    "latitude": 37.034,
+    "longitude": 27.43,
+    "review_nr": 189,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Otopark"
+        }
+      ]
+    },
+    "rooms": {
+      "98010021": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010021,
+            "url_original": "/roomzy/bodrum.webp",
+            "url_max300": "/roomzy/bodrum.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "2 tek kişilik yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010021,
+        "room_name": "Standart Oda",
+        "max_occupancy": "2",
+        "breakfast_included": 0,
+        "mealplan": "Sadece oda",
+        "room_surface_in_m2": 24,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 6500,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 3250,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 6500,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 6500,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000022": {
+    "hotel_id": 98000022,
+    "hotel_name": "Mandalina Teras · Demo",
+    "address": "Bodrum",
+    "hotel_address_line": "Bodrum · Temsili konum",
+    "city": "Bodrum",
+    "country_trans": "Türkiye",
+    "latitude": 37.034,
+    "longitude": 27.43,
+    "review_nr": 250,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Oda servisi"
+        }
+      ]
+    },
+    "rooms": {
+      "98010022": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010022,
+            "url_original": "/roomzy/bodrum.webp",
+            "url_max300": "/roomzy/bodrum.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "1 çift kişilik yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010022,
+        "room_name": "Teraslı Oda",
+        "max_occupancy": "2",
+        "breakfast_included": 1,
+        "mealplan": "Kahvaltı dahil",
+        "room_surface_in_m2": 32,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 8080,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 4040,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 8080,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 8080,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000030": {
+    "hotel_id": 98000030,
+    "hotel_name": "Turunç Panorama · Demo",
+    "address": "Antalya",
+    "hotel_address_line": "Antalya · Temsili konum",
+    "city": "Antalya",
+    "country_trans": "Türkiye",
+    "latitude": 36.89,
+    "longitude": 30.7,
+    "review_nr": 143,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Spa ve sağlıklı yaşam merkezi"
+        }
+      ]
+    },
+    "rooms": {
+      "98010030": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010030,
+            "url_original": "/roomzy/summer.webp",
+            "url_max300": "/roomzy/summer.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "1 kral boy yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010030,
+        "room_name": "Manzaralı Süit",
+        "max_occupancy": "2",
+        "breakfast_included": 1,
+        "mealplan": "Kahvaltı dahil",
+        "room_surface_in_m2": 48,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 8580,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 4290,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 8580,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 8580,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000031": {
+    "hotel_id": 98000031,
+    "hotel_name": "Turunç Avlu · Demo",
+    "address": "Antalya",
+    "hotel_address_line": "Antalya · Temsili konum",
+    "city": "Antalya",
+    "country_trans": "Türkiye",
+    "latitude": 36.89,
+    "longitude": 30.7,
+    "review_nr": 204,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Otopark"
+        }
+      ]
+    },
+    "rooms": {
+      "98010031": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010031,
+            "url_original": "/roomzy/summer.webp",
+            "url_max300": "/roomzy/summer.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "2 tek kişilik yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010031,
+        "room_name": "Standart Oda",
+        "max_occupancy": "2",
+        "breakfast_included": 0,
+        "mealplan": "Sadece oda",
+        "room_surface_in_m2": 24,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 5380,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 2690,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 5380,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 5380,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000032": {
+    "hotel_id": 98000032,
+    "hotel_name": "Turunç Teras · Demo",
+    "address": "Antalya",
+    "hotel_address_line": "Antalya · Temsili konum",
+    "city": "Antalya",
+    "country_trans": "Türkiye",
+    "latitude": 36.89,
+    "longitude": 30.7,
+    "review_nr": 265,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Oda servisi"
+        }
+      ]
+    },
+    "rooms": {
+      "98010032": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010032,
+            "url_original": "/roomzy/summer.webp",
+            "url_max300": "/roomzy/summer.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "1 çift kişilik yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010032,
+        "room_name": "Teraslı Oda",
+        "max_occupancy": "2",
+        "breakfast_included": 1,
+        "mealplan": "Kahvaltı dahil",
+        "room_surface_in_m2": 32,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 6960,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 3480,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 6960,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 6960,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000040": {
+    "hotel_id": 98000040,
+    "hotel_name": "Peri Panorama · Demo",
+    "address": "Kapadokya",
+    "hotel_address_line": "Kapadokya · Temsili konum",
+    "city": "Kapadokya",
+    "country_trans": "Türkiye",
+    "latitude": 38.64,
+    "longitude": 34.83,
+    "review_nr": 158,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Spa ve sağlıklı yaşam merkezi"
+        }
+      ]
+    },
+    "rooms": {
+      "98010040": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010040,
+            "url_original": "/roomzy/kapadokya.webp",
+            "url_max300": "/roomzy/kapadokya.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "1 kral boy yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010040,
+        "room_name": "Manzaralı Süit",
+        "max_occupancy": "2",
+        "breakfast_included": 1,
+        "mealplan": "Kahvaltı dahil",
+        "room_surface_in_m2": 48,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 8900,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 4450,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 8900,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 8900,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000041": {
+    "hotel_id": 98000041,
+    "hotel_name": "Peri Avlu · Demo",
+    "address": "Kapadokya",
+    "hotel_address_line": "Kapadokya · Temsili konum",
+    "city": "Kapadokya",
+    "country_trans": "Türkiye",
+    "latitude": 38.64,
+    "longitude": 34.83,
+    "review_nr": 219,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Otopark"
+        }
+      ]
+    },
+    "rooms": {
+      "98010041": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010041,
+            "url_original": "/roomzy/kapadokya.webp",
+            "url_max300": "/roomzy/kapadokya.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "2 tek kişilik yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010041,
+        "room_name": "Standart Oda",
+        "max_occupancy": "2",
+        "breakfast_included": 0,
+        "mealplan": "Sadece oda",
+        "room_surface_in_m2": 24,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 5700,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 2850,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 5700,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 5700,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000042": {
+    "hotel_id": 98000042,
+    "hotel_name": "Peri Teras · Demo",
+    "address": "Kapadokya",
+    "hotel_address_line": "Kapadokya · Temsili konum",
+    "city": "Kapadokya",
+    "country_trans": "Türkiye",
+    "latitude": 38.64,
+    "longitude": 34.83,
+    "review_nr": 280,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Oda servisi"
+        }
+      ]
+    },
+    "rooms": {
+      "98010042": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010042,
+            "url_original": "/roomzy/kapadokya.webp",
+            "url_max300": "/roomzy/kapadokya.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "1 çift kişilik yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010042,
+        "room_name": "Teraslı Oda",
+        "max_occupancy": "2",
+        "breakfast_included": 1,
+        "mealplan": "Kahvaltı dahil",
+        "room_surface_in_m2": 32,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 7280,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 3640,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 7280,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 7280,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000050": {
+    "hotel_id": 98000050,
+    "hotel_name": "Alp Panorama · Demo",
+    "address": "Zermatt",
+    "hotel_address_line": "Zermatt · Temsili konum",
+    "city": "Zermatt",
+    "country_trans": "İsviçre",
+    "latitude": 46.02,
+    "longitude": 7.75,
+    "review_nr": 173,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Spa ve sağlıklı yaşam merkezi"
+        }
+      ]
+    },
+    "rooms": {
+      "98010050": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010050,
+            "url_original": "/roomzy/winter.webp",
+            "url_max300": "/roomzy/winter.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "1 kral boy yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010050,
+        "room_name": "Manzaralı Süit",
+        "max_occupancy": "2",
+        "breakfast_included": 1,
+        "mealplan": "Kahvaltı dahil",
+        "room_surface_in_m2": 48,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 18800,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 9400,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 18800,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 18800,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000051": {
+    "hotel_id": 98000051,
+    "hotel_name": "Alp Avlu · Demo",
+    "address": "Zermatt",
+    "hotel_address_line": "Zermatt · Temsili konum",
+    "city": "Zermatt",
+    "country_trans": "İsviçre",
+    "latitude": 46.02,
+    "longitude": 7.75,
+    "review_nr": 234,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Otopark"
+        }
+      ]
+    },
+    "rooms": {
+      "98010051": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010051,
+            "url_original": "/roomzy/winter.webp",
+            "url_max300": "/roomzy/winter.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "2 tek kişilik yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010051,
+        "room_name": "Standart Oda",
+        "max_occupancy": "2",
+        "breakfast_included": 0,
+        "mealplan": "Sadece oda",
+        "room_surface_in_m2": 24,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 15600,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 7800,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 15600,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 15600,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000052": {
+    "hotel_id": 98000052,
+    "hotel_name": "Alp Teras · Demo",
+    "address": "Zermatt",
+    "hotel_address_line": "Zermatt · Temsili konum",
+    "city": "Zermatt",
+    "country_trans": "İsviçre",
+    "latitude": 46.02,
+    "longitude": 7.75,
+    "review_nr": 295,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Oda servisi"
+        }
+      ]
+    },
+    "rooms": {
+      "98010052": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010052,
+            "url_original": "/roomzy/winter.webp",
+            "url_max300": "/roomzy/winter.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "1 çift kişilik yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010052,
+        "room_name": "Teraslı Oda",
+        "max_occupancy": "2",
+        "breakfast_included": 1,
+        "mealplan": "Kahvaltı dahil",
+        "room_surface_in_m2": 32,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 17180,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 8590,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 17180,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 17180,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000060": {
+    "hotel_id": 98000060,
+    "hotel_name": "Mercan Panorama · Demo",
+    "address": "Maldivler",
+    "hotel_address_line": "Maldivler · Temsili konum",
+    "city": "Maldivler",
+    "country_trans": "Maldivler",
+    "latitude": 4.175,
+    "longitude": 73.509,
+    "review_nr": 188,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Spa ve sağlıklı yaşam merkezi"
+        }
+      ]
+    },
+    "rooms": {
+      "98010060": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010060,
+            "url_original": "/roomzy/summer.webp",
+            "url_max300": "/roomzy/summer.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "1 kral boy yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010060,
+        "room_name": "Manzaralı Süit",
+        "max_occupancy": "2",
+        "breakfast_included": 1,
+        "mealplan": "Kahvaltı dahil",
+        "room_surface_in_m2": 48,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 22400,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 11200,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 22400,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 22400,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000061": {
+    "hotel_id": 98000061,
+    "hotel_name": "Mercan Avlu · Demo",
+    "address": "Maldivler",
+    "hotel_address_line": "Maldivler · Temsili konum",
+    "city": "Maldivler",
+    "country_trans": "Maldivler",
+    "latitude": 4.175,
+    "longitude": 73.509,
+    "review_nr": 249,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Otopark"
+        }
+      ]
+    },
+    "rooms": {
+      "98010061": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010061,
+            "url_original": "/roomzy/summer.webp",
+            "url_max300": "/roomzy/summer.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "2 tek kişilik yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010061,
+        "room_name": "Standart Oda",
+        "max_occupancy": "2",
+        "breakfast_included": 0,
+        "mealplan": "Sadece oda",
+        "room_surface_in_m2": 24,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 19200,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 9600,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 19200,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 19200,
+        "currency": "TRY"
+      }
+    }
+  },
+  "98000062": {
+    "hotel_id": 98000062,
+    "hotel_name": "Mercan Teras · Demo",
+    "address": "Maldivler",
+    "hotel_address_line": "Maldivler · Temsili konum",
+    "city": "Maldivler",
+    "country_trans": "Maldivler",
+    "latitude": 4.175,
+    "longitude": 73.509,
+    "review_nr": 310,
+    "available_rooms": 3,
+    "arrival_date": "2027-02-10",
+    "departure_date": "2027-02-12",
+    "facilities_block": {
+      "facilities": [
+        {
+          "name": "Ücretsiz Wi-Fi"
+        },
+        {
+          "name": "Sigara içilmeyen odalar"
+        },
+        {
+          "name": "Restoran"
+        },
+        {
+          "name": "Oda servisi"
+        }
+      ]
+    },
+    "rooms": {
+      "98010062": {
+        "description": "Örnek oda. Fiyat, müsaitlik ve görsel temsilidir.",
+        "photos": [
+          {
+            "photo_id": 98010062,
+            "url_original": "/roomzy/summer.webp",
+            "url_max300": "/roomzy/summer.webp"
+          }
+        ],
+        "facilities": [
+          {
+            "name": "Özel banyo"
+          },
+          {
+            "name": "Isıtma"
+          },
+          {
+            "name": "Havlular"
+          }
+        ],
+        "bed_configurations": [
+          {
+            "bed_types": [
+              {
+                "name_with_count": "1 çift kişilik yatak"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "block": [
+      {
+        "room_id": 98010062,
+        "room_name": "Teraslı Oda",
+        "max_occupancy": "2",
+        "breakfast_included": 1,
+        "mealplan": "Kahvaltı dahil",
+        "room_surface_in_m2": 32,
+        "product_price_breakdown": {
+          "gross_amount": {
+            "value": 20780,
+            "currency": "TRY"
+          }
+        }
+      }
+    ],
+    "composite_price_breakdown": {
+      "gross_amount_per_night": {
+        "value": 10390,
+        "currency": "TRY"
+      },
+      "gross_amount": {
+        "value": 20780,
+        "currency": "TRY"
+      },
+      "all_inclusive_amount": {
+        "value": 20780,
+        "currency": "TRY"
+      }
+    }
+  }
+}

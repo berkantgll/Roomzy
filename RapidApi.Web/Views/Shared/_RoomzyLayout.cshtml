@@ -1,3 +1,4 @@
+@inject RapidApi.Web.Services.RoomzyQuota Quota
 @{ Layout = null; var screenName = ViewData["Style"] as string ?? "home"; }
 <!doctype html>
 <html lang="tr"><head>
@@ -15,6 +16,13 @@
 <button id="motion" type="button" aria-label="Animasyonu durdur">Ⅱ</button>
 <button aria-label="Favorilerim" id="saved" type="button"><span>♡</span> Favorilerim</button></div>
 </nav></header>
+@if (Quota.Demo)
+{
+    <aside id="demoNotice" role="status" class="container" style="margin-top:14px;padding:12px 18px;background:var(--panel);border:1px solid var(--accent);border-radius:18px;font-size:14px">
+        <strong style="color:var(--accent)">Demo modu</strong> · Tesisler, görseller, fiyatlar ve müsaitlik temsilidir.
+        <br>İstanbul, Bodrum, Antalya, Kapadokya, Zermatt veya Maldivler · 2 yetişkin, 1 oda · TRY
+    </aside>
+}
 @RenderBody()
 <dialog id="favorites"><button class="btn-close float-end" aria-label="Kapat">×</button><h2>Favorilerim</h2><div id="savedList"></div></dialog>
 <footer class="container"><b>Roomzy · Senin odan, senin mevsimin.</b><small>© @DateTime.Now.Year Berkant Gülel</small></footer>
