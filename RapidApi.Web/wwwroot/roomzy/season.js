@@ -2,7 +2,20 @@
  const root=document.documentElement;
  const get=k=>{try{return localStorage.getItem('roomzy.'+k)}catch{return null}};
  const put=(k,v)=>{try{localStorage.setItem('roomzy.'+k,v)}catch{}};
- const auto=()=>[4,5,6,7,8,9].includes(new Date().getMonth())?'summer':'winter';
+    const auto = () => {
+        const date = document.getElementById('checkin')?.value ||
+            new URLSearchParams(location.search).get('CheckinDate') || '';
+
+        const match = /^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.exec(date);
+
+        const month = match
+            ? Number(match[1])
+            : new Date().getMonth() + 1;
+
+        return month >= 5 && month <= 10
+            ? 'summer'
+            : 'winter';
+    };
  let pref=get('season');
  if(!['winter','summer'].includes(pref))pref='auto';
  const theme=()=>root.dataset.season=pref==='auto'?auto():pref;
@@ -11,9 +24,45 @@
  root.classList.toggle('paused',paused);
  document.addEventListener('DOMContentLoaded',()=>{
  const el=id=>document.getElementById(id),s=el('season'),btn=el('motion'),canvas=el('weather');
- s.value=pref;
- s.onchange=()=>{pref=s.value;put('season',pref);theme();refresh()};
- if(!canvas){btn.hidden=true;return}
+     if (!s) return;
+
+     s.value = pref;
+
+     function applyTheme() {
+         const previous = root.dataset.season;
+
+         theme();
+
+         if (canvas && previous !== root.dataset.season) {
+             refresh();
+         }
+     }
+
+     s.onchange = () => {
+         pref = s.value;
+         put('season', pref);
+         applyTheme();
+     };
+
+     theme();
+
+     if (!canvas) {
+         if (btn) btn.hidden = true;
+         return;
+     }
+
+     const checkin = el('checkin');
+
+     function syncSeason() {
+         if (pref === 'auto') {
+             applyTheme();
+         }
+     }
+
+     checkin?.addEventListener('input', syncSeason);
+     checkin?.addEventListener('change', syncSeason);
+
+     window.addEventListener('pageshow', syncSeason);
  const form=el('ara'),guests=el('guests');
  function sync(){
  const {rooms,adults}=form.elements,n=+el('kids').value;
